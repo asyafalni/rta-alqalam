@@ -20,7 +20,7 @@ academics, reporting).
  ┌───────────────────────────────┐
  │  PRIVATE sheet  (source truth)│   restricted access — staff only
  │  ├─ tab: Setoran (Form resp.) │   raw per-event submissions
- │  ├─ tab: Master               │   one row per santri (public A–R · private S+)
+ │  ├─ tab: Master               │   one row per santri (public A–T · private U+)
  │  ├─ tab: Nilai                │   one row per test (id, tanggal, mapel-id, jenis, nilai)
  │  ├─ tab: Mapel                │   subject definitions per group (id, bidang, mapel, alias)
  │  ├─ tab: Halaqah              │   circle musyrif (nama, musyrif) · name lives in Master.hal
@@ -30,7 +30,7 @@ academics, reporting).
                  ▼
  ┌───────────────────────────────┐
  │  PUBLIC sheet   (reference)   │   "Anyone with link → Viewer"
- │  ├─ tab: Roster               │   public columns A–R only, mirrored live
+ │  ├─ tab: Roster               │   public columns A–T only, mirrored live
  │  ├─ tab: Nilai                │   per-test scores, mirrored live
  │  ├─ tab: Mapel                │   subject definitions (id,bidang,mapel,alias), mirrored live
  │  ├─ tab: Halaqah              │   circle musyrif (nama,musyrif), mirrored live
@@ -142,7 +142,7 @@ Send yourself one test submission through each form and confirm a row lands in t
 2. Rename `Sheet1` → **`Roster`**. Click cell **A1** and paste (replace `<PRIVATE_SHEET_ID>` — see the
    *Finding IDs* box below):
    ```
-   =QUERY(IMPORTRANGE("<PRIVATE_SHEET_ID>","Master!A1:R"),"where Col1 is not null",1)
+   =QUERY(IMPORTRANGE("<PRIVATE_SHEET_ID>","Master!A1:T"),"where Col1 is not null",1)
    ```
 3. Press Enter → the cell shows **`#REF!`** with an **Allow access** button → click it **once**
    (this authorises Private→Public forever). Rows should fill in.
@@ -238,11 +238,12 @@ keys (the tracker matches by header):
 | Q | `nis` | **optional, public** — the santri's NIS, shown in the Rapor header. Leave blank to show `—`. | text | staff |
 | R | `khd` | **optional, public** — the **Kehadiran score** (0–100), a weighted formula computed from the `Absensi` tab (§2f). Blank → app derives a simple presence %. | number | formula |
 | S | `curjuzpct` | **optional, public** — ayah-precise % into the frontier juz (§2i). Blank → app uses the page fraction from `curpg`. Only if you set up ayah accuracy; then mirror `A:S`. | number | formula |
+| T | `skp` | **optional, public** — **Sikap Keseharian** (0–100): daily conduct, set by the musyrif and agreed with the mudir. Printed next to Kehadiran on the Rapor. Not a subject (that is *Akhlak & Adab*, col K), so it does **not** count toward the overall predikat or rank. Blank → *Belum dinilai*. Mirror `A:T`. | number | Musyrif/Mudir |
 | T+ | `wali`, `nohp`, `alamat`, `status`, `catatan_musyrif`, `catatan_mudir`, … | **PRIVATE — never mirrored** | any | staff |
 
-> ⚠️ **Columns Q–S are reserved for the optional public `nis` / `khd` / `curjuzpct`.** Start any
-> **private** columns at **T** if you use `curjuzpct` (mirror `A:S`), else at **S** (mirror `A:R`) — the
-> mirror (§3) imports only up to its declared column, so anything before it becomes public.
+> ⚠️ **Columns Q–T are reserved for the optional public `nis` / `khd` / `curjuzpct` / `skp`.** Start any
+> **private** columns at **U** and mirror `A:T`. If your sheet already keeps something private in T (e.g. `wali`),
+> **move it to U or later before widening the mirror**, otherwise it becomes public — the mirror (§3) imports only up to its declared column, so anything before it becomes public.
 > *(Daily absences live in their own `Absensi` tab, §2f; `khd` is just the computed score.)*
 
 > The score columns (G–M) are what the app's **Profil Kemampuan** radar/bars read. Type them
@@ -281,7 +282,7 @@ Example header row + first data row:
 id  name                     nick    kota   prov        hal         haf tah mur ilm akh akd arb juzct curpg kelas | nis      khd | wali
 s1  Ahmad Fauzan Ramadhani   Fauzan  Depok  Jawa Barat  As-Shiddiq  88  91  85  85  90  84  86  8     170   VIII  | 2426001  98  | Bpk. Ramadhani
 ```
-(A–P core · Q `nis` · R `khd` optional public · S+ private, e.g. `wali`)
+(A–P core · Q `nis` · R `khd` · S `curjuzpct` · T `skp` optional public · U+ private, e.g. `wali`)
 
 ---
 
@@ -308,6 +309,8 @@ Headers in row 1:
 - The tracker reads it automatically (same Sheet ID) → shown on each student’s detail as
   **Riwayat Nilai**, and used by the **Rapor** (report card, Admin only) together with the roster
   scores. Until the tab exists, the tracker uses built-in demo records.
+- **Peringkat is staff-only:** it shows on a santri's profile for logged-in admin/mudir/musyrif, not on the Rapor.
+  The public gallery is ordered by name so it doesn't reveal the ranking.
 - **Term scope:** the Rapor only averages `Nilai` rows whose `tanggal` falls inside the selected
   academic term. Admin picks the term from a **dropdown** on the Rapor toolbar (so past-term report
   cards print without any code change). The list of terms is the `TERMS` array near the top of
@@ -460,7 +463,7 @@ M (arb  → Bahasa Arab):
    above), then make each visible cell `=IF($<override>="", AA2, $<override>)` — a filled override
    column always wins, otherwise the derived value shows.
 
-Nothing else changes: `Master!A1:R` still mirrors to the Public `Roster` (§3), and the app reads G–M
+Nothing else changes: `Master!A1:T` still mirrors to the Public `Roster` (§3), and the app reads G–M
 as before — now they *reflect* the daily setoran and the exams instead of being hand-typed.
 
 #### Auto-advance `juzct` (hafalan progress) from `Setoran` — optional
@@ -496,9 +499,8 @@ Hadir days are **never** logged. One row per absence:
 
 - `status` is **`Sakit` / `Izin` / `Alpa`** (also understood: `S`/`I`/`A`, `ijin`, `alfa`, `bolos`).
 - **`jam`** (optional) — the time the santri left / fell ill, for a **mid-day** case. Blank = whole day.
-  Shown next to the date on the Rapor (e.g. `2026-10-05 · 10:30`).
-- **`reason`** (optional, also `alasan`/`keterangan`/`catatan`) — shown on the Rapor under
-  **"Keterangan Ketidakhadiran"**.
+- **`reason`** (optional, also `alasan`/`keterangan`/`catatan`) — for the staff log only.
+- **None of this detail is printed on the Rapor**, which shows a single Kehadiran score + predikat.
 
 **Fill it with the in-app quick-log (admin only).** One admin owns attendance; students report to them.
 On the dashboard the admin taps **Absensi** → a slide-over where **everyone is Hadir by default** and
@@ -513,8 +515,9 @@ current time) → reason → **Simpan**. Today's absences list below. No per-map
   (`Col2` = `id` if it's a form response tab with `Timestamp` in A; use `Col1` for a hand-built tab).
 
 #### The Kehadiran **score** (`khd`) — a weighted formula that lives on the sheet
-The Rapor shows a **Skor Kehadiran** = the `Master` column **`khd`** (§2b). Compute it however you
-like — the point is different absence types **deduct differently** (Alpa hurts most). Put this in
+The Rapor prints **Kehadiran** as one 0–100 score with the same predikat scale as the subjects (≥90 Mumtaz,
+≥80 Jayyid Jiddan, ≥70 Jayyid, ≥60 Maqbul) = the `Master` column **`khd`** (§2b). **Type it directly**, or
+compute it from the daily log however you like — the point is different absence types **deduct differently** (Alpa hurts most). Put this in
 `Master!` `khd` (row 2, id in `$A2`, fill down) — adjust the **weights** and the term date window:
 
 ```
@@ -528,9 +531,9 @@ like — the point is different absence types **deduct differently** (Alpa hurts
 - Weights here: **Sakit −1, Izin −1, Alpa −3** points per day — tune to your policy.
 - Column letters assume the Absensi **form-response tab** (`Timestamp` A, `id` B, `tanggal` C, `status`
   D). Adjust to your sheet; the dates bound it to the term (match the `TERMS` window in code).
-- If `khd` is **blank**, the app falls back to a simple presence % = `(hari efektif − jumlah absensi) /
-  hari efektif`, where *hari efektif* is `days` in the `TERMS` array (`tracker/index.html`). So the
-  weighted `khd` is the authoritative score; the fallback just keeps demos/unconfigured sheets sensible.
+- If `khd` is **blank**, the app falls back to `(hari efektif − jumlah absensi) / hari efektif`, where *hari
+  efektif* is `days` in the `TERMS` array (`tracker/index.html`). If the `Absensi` tab has no rows at all for
+  the term, it prints *Belum dinilai* instead of a perfect score nobody actually checked.
 
 ---
 
@@ -867,7 +870,7 @@ logged a `surah:ayat` in the frontier juz → the app uses the page fraction ins
 S2 =INDEX(Ringkasan!$F$35:$AZ$35, MATCH(A2, Ringkasan!$F$1:$AZ$1, 0))
 ```
 
-**(iv) Extend the mirror** (§3) from `Master!A1:R` → **`Master!A1:S`** so `curjuzpct` reaches the app.
+**(iv) Extend the mirror** (§3) from `Master!A1:R` → **`Master!A1:T`** (S = `curjuzpct`, T = `skp`) so `curjuzpct` reaches the app.
 The app combines it with the page reading (see the box in (D)), so a mid-page stop reads precisely while
 untagged setoran still count.
 
@@ -887,7 +890,7 @@ exactly `Roster`** with a single formula in cell **A1** that mirrors the public 
 
 ```
 =QUERY(
-  IMPORTRANGE("<PRIVATE_SHEET_ID>", "Master!A1:R"),
+  IMPORTRANGE("<PRIVATE_SHEET_ID>", "Master!A1:T"),
   "where Col1 is not null",
   1
 )
@@ -895,8 +898,8 @@ exactly `Roster`** with a single formula in cell **A1** that mirrors the public 
 
 - Replace `<PRIVATE_SHEET_ID>` with the id from the Private sheet URL:
   `https://docs.google.com/spreadsheets/d/`**`THIS_PART`**`/edit`
-- `Master!A1:R` imports **only** the public columns (16 core + the optional `nis`/`khd`) — private
-  columns (S+) are never referenced, so they can never leak. (Use `A1:P` if you use neither optional column.)
+- `Master!A1:T` imports **only** the public columns (16 core + the optional `nis`/`khd`/`curjuzpct`/`skp`) — private
+  columns (U+) are never referenced, so they can never leak. (Use `A1:P` if you use neither optional column.)
 - `where Col1 is not null` drops blank rows; the trailing `1` keeps the header row.
 - **First run:** the cell shows `#REF!` with an **"Allow access"** button — click it once to
   authorize the Private→Public link. After that it stays in sync automatically.
@@ -1049,8 +1052,8 @@ tabs straight from `CONFIG_ID` (forms just show "belum diisi").
 
 - [ ] Private sheet: restricted to staff only.
 - [ ] Public sheet: **Viewer** for anyone with link; **Edit** for staff only.
-- [ ] Public `Roster` imports **only** `Master!A1:R` — no private columns referenced.
-- [ ] No private fields (wali, phone, address, economic status, internal notes) in columns A–R — they start at **S**.
+- [ ] Public `Roster` imports **only** `Master!A1:T` — no private columns referenced.
+- [ ] No private fields (wali, phone, address, economic status, internal notes) in columns A–T — they start at **U**.
 - [ ] Tracker points at the **PUBLIC** Sheet ID, never the Private one.
 
 ### Known limitation

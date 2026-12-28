@@ -132,7 +132,7 @@
       <div class="rapor-scroll">
         <div class="rapor-page">
           <div style="text-align:center;border-bottom:3px double #0a4631;padding-bottom:14px;margin-bottom:18px">
-            <img src="../assets/logo-rta.png" alt="PTQ Al-Qalam" style="height:54px;margin:0 auto 6px;display:block" />
+            <img src="../assets/logo-rta.png" alt="PTQ Al-Qalam" style="height:110px;margin:-6px auto 2px;display:block" />
             <div class="arb" style="font-size:16px;color:#0a4631">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
             <div class="disp" style="font-size:22px;color:#0a4631;margin-top:6px">Laporan Hasil Belajar Santri</div>
             <div style="font-size:12px;color:#6b7280">Pesantren Tahfidz Quran Al-Qalam · Darul Huffadz</div>
@@ -142,11 +142,10 @@
             <div style="display:flex;gap:6px"><span style="width:78px;color:#6b7280;flex:none">Nama</span><span style="font-weight:700">: {{ sel.name }}</span></div>
             <div style="display:flex;gap:6px"><span style="width:78px;color:#6b7280;flex:none">NIS</span><span style="font-weight:700">: {{ selNis }}</span></div>
             <div style="display:flex;gap:6px"><span style="width:78px;color:#6b7280;flex:none">Kelas</span><span style="font-weight:700">: {{ sel.kelas }}</span></div>
-            <div style="display:flex;gap:6px"><span style="width:78px;color:#6b7280;flex:none">Peringkat</span><span style="font-weight:700">: {{ selRankLabel }}</span></div>
             <div style="display:flex;gap:6px"><span style="width:78px;color:#6b7280;flex:none">Halaqah</span><span style="font-weight:700">: {{ sel.halaqahName }}</span></div>
             <div style="display:flex;gap:6px"><span style="width:78px;color:#6b7280;flex:none">Musyrif</span><span style="font-weight:700">: {{ sel.musyrif }}</span></div>
-            <div style="display:flex;gap:6px"><span style="width:78px;color:#6b7280;flex:none">Asal</span><span style="font-weight:700">: {{ sel.kota }}, {{ sel.prov }}</span></div>
             <div style="display:flex;gap:6px"><span style="width:78px;color:#6b7280;flex:none">Mudir</span><span style="font-weight:700">: {{ sel.mudir }}</span></div>
+            <div style="display:flex;gap:6px"><span style="width:78px;color:#6b7280;flex:none">Asal</span><span style="font-weight:700">: {{ sel.kota }}, {{ sel.prov }}</span></div>
           </div>
           <div style="font-weight:800;font-size:13px;color:#0a4631;margin-bottom:6px">A. Bidang Tahfidz &amp; Diniyah</div>
           <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:18px">
@@ -172,30 +171,11 @@
           </table>
           </sc-if>
           <div style="background:#fbf7ea;border:1px solid #ecdfae;border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:12.5px;line-height:1.6"><span style="font-weight:800;color:#8a6d1e">Capaian Hafalan:</span> {{ raporHafalanNote }} · Predikat umum: <b>{{ sel.gName }}</b></div>
-          <sc-if value="{{ hasAttendance }}" hint-placeholder-val="{{ true }}">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px">
-            <span style="font-weight:800;font-size:13px;color:#0a4631">Kehadiran</span>
-            <span style="font-size:12px;color:#6b7280">Skor Kehadiran: <b style="font-size:15px;color:#1f7a34">{{ kehScore }}</b> · Hadir {{ attHadir }} dari {{ attTotal }} hari efektif</span>
-          </div>
+          <div style="font-weight:800;font-size:13px;color:#0a4631;margin-bottom:8px">Sikap &amp; Kehadiran</div>
           <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:18px">
-            <thead><tr style="background:#eef4ee"><th style="padding:7px 10px;border:1px solid #d8e3d8">Hadir</th><th style="padding:7px 10px;border:1px solid #d8e3d8">Sakit</th><th style="padding:7px 10px;border:1px solid #d8e3d8">Izin</th><th style="padding:7px 10px;border:1px solid #d8e3d8">Alpa</th><th style="padding:7px 10px;border:1px solid #d8e3d8">Hari Efektif</th></tr></thead>
-            <tbody><tr>
-              <td style="text-align:center;font-weight:700;color:#1f7a34;padding:7px 10px;border:1px solid #e6e1d5">{{ attHadir }}</td>
-              <td style="text-align:center;font-weight:700;padding:7px 10px;border:1px solid #e6e1d5">{{ attSakit }}</td>
-              <td style="text-align:center;font-weight:700;padding:7px 10px;border:1px solid #e6e1d5">{{ attIzin }}</td>
-              <td style="text-align:center;font-weight:700;color:#b4483a;padding:7px 10px;border:1px solid #e6e1d5">{{ attAlpa }}</td>
-              <td style="text-align:center;font-weight:700;padding:7px 10px;border:1px solid #e6e1d5">{{ attTotal }}</td>
-            </tr></tbody>
+            <thead><tr style="background:#eef4ee"><th style="text-align:left;padding:7px 10px;border:1px solid #d8e3d8">Aspek Penilaian</th><th style="width:64px;padding:7px 10px;border:1px solid #d8e3d8">Nilai</th><th style="width:130px;padding:7px 10px;border:1px solid #d8e3d8">Predikat</th></tr></thead>
+            <tbody><tr><td style="padding:7px 10px;border:1px solid #e6e1d5">Sikap Keseharian</td><td style="text-align:center;font-weight:700;padding:7px 10px;border:1px solid #e6e1d5">{{ sikap.score }}</td><td style="text-align:center;font-weight:700;color:{{ sikap.color }};padding:7px 10px;border:1px solid #e6e1d5">{{ sikap.pname }}</td></tr><tr><td style="padding:7px 10px;border:1px solid #e6e1d5">Kehadiran</td><td style="text-align:center;font-weight:700;padding:7px 10px;border:1px solid #e6e1d5">{{ keh.score }}</td><td style="text-align:center;font-weight:700;color:{{ keh.color }};padding:7px 10px;border:1px solid #e6e1d5">{{ keh.pname }}</td></tr></tbody>
           </table>
-          <sc-if value="{{ hasAttNotes }}" hint-placeholder-val="{{ true }}">
-            <div style="font-weight:700;font-size:12px;color:#0a4631;margin:-8px 0 5px">Keterangan Ketidakhadiran</div>
-            <div style="border:1px solid #e6e1d5;border-radius:8px;padding:8px 12px;margin-bottom:18px;font-size:11.5px">
-              <sc-for list="{{ attNotes }}" as="a" hint-placeholder-count="2">
-                <div style="display:flex;flex-wrap:wrap;gap:4px 10px;padding:3px 0"><span style="flex:none;font-weight:800;color:{{ a.color }};min-width:44px">{{ a.label }}</span><span style="flex:none;color:#9aa1ad;min-width:110px">{{ a.tgl }}{{ a.waktu }}</span><span style="color:#333">{{ a.reason }}</span></div>
-              </sc-for>
-            </div>
-          </sc-if>
-          </sc-if>
           <div style="font-weight:800;font-size:13px;color:#0a4631;margin-bottom:4px">Catatan Musyrif &amp; Mudir</div>
           <p style="font-size:12.5px;line-height:1.6;color:#333;border:1px solid #e6e1d5;border-radius:8px;padding:12px 14px;min-height:52px;margin:0 0 26px">{{ raporNote }}</p>
           <div class="sig" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;text-align:center;font-size:12px">
@@ -349,6 +329,7 @@
           </div>
           <div style="margin-top:16px;text-align:left;font-size:11.5px;color:rgba(245,243,236,.55);line-height:1.7">
             <div style="display:flex;justify-content:space-between;gap:12px"><span>Kelas</span><span style="color:#f5f3ec;font-weight:600;text-align:right">Kelas {{ sel.kelas }}</span></div>
+            <sc-if value="{{ isStaff }}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;gap:12px"><span>Peringkat</span><span style="color:#f5f3ec;font-weight:600;text-align:right">{{ selRankLabel }}</span></div></sc-if>
             <div style="display:flex;justify-content:space-between;gap:12px"><span>Halaqah</span><span style="color:#f5f3ec;font-weight:600;text-align:right">{{ sel.halaqahName }}</span></div>
             <div style="display:flex;justify-content:space-between;gap:12px"><span>Musyrif</span><span style="color:#f5f3ec;font-weight:600;text-align:right">{{ sel.musyrif }}</span></div>
             <div style="display:flex;justify-content:space-between;gap:12px"><span>Mudir</span><span style="color:#f5f3ec;font-weight:600;text-align:right">{{ sel.mudir }}</span></div>
@@ -1199,7 +1180,7 @@ class Component extends DCLogic {
       curjuzpct:((o.curjuzpct!=null&&String(o.curjuzpct).trim()!=='')?num(o.curjuzpct):null),  // ayah-precise % into the current juz (from sheet, optional)
       haf:sc(o.haf), tah:sc(o.tah), mur:sc(o.mur), ilm:sc(o.ilm), akh:sc(o.akh), akd:sc(o.akd), arb:sc(o.arb),
       nis:o.nis!=null?String(o.nis):'',
-      khd:(o.khd!=null&&String(o.khd).trim()!=='')?num(o.khd):null };
+      khd:(o.khd!=null&&String(o.khd).trim()!=='')?num(o.khd):null, skp:(o.skp!=null&&String(o.skp).trim()!=='')?num(o.skp):null };
   }
 
   sortBy(key){
@@ -1396,7 +1377,8 @@ class Component extends DCLogic {
     const halChips=halList.map(h=>mkChip('hal:'+h, halNameByHal[h]||h));
     const filterLabel = gf==='all' ? 'Semua Santri' : gf.indexOf('kelas:')===0 ? 'Kelas '+gf.slice(6) : 'Halaqah '+(halNameByHal[gf.slice(4)]||gf.slice(4));
     let gallery=all.filter(s=> groupMatch(s) && (!q || s.name.toLowerCase().includes(q) || s.kota.toLowerCase().includes(q)));
-    gallery=gallery.slice().sort((a,b)=>b.overall-a.overall);
+    // Rank is staff-only: for the public, sort by name so the card order doesn't reveal it.
+    gallery=gallery.slice().sort((a,b)=>st.role==='public' ? a.name.localeCompare(b.name) : b.overall-a.overall);
     // dashboard roster (for now all staff roles see every halaqah; musyrif scope TODO)
     let roster=all.filter(groupMatch);
     const sk=st.sortKey||'juz', sd=st.sortDir||'desc';
@@ -1419,25 +1401,22 @@ class Component extends DCLogic {
     const listSub = noData?dataSub:'Coba ubah atau atur ulang filter.';
     const sel = all.find(s=>s.id===st.selectedId)||null;
     const term = TERMS.find(t=>t.id===st.termId) || TERMS[0];
-    // Rapor extras: ranking within the same Kelas, and attendance tallied from the Kehadiran log (term-scoped).
+    // Ranking within the same Kelas (staff profile only, never on the Rapor), and attendance tallied from the Kehadiran log (term-scoped).
     let selRank=0, selRankTotal=0;
-    if(sel){ const peers=all.filter(s=>String(s.kelas)===String(sel.kelas)).slice().sort((a,b)=>b.overall-a.overall); selRankTotal=peers.length; selRank=peers.findIndex(s=>s.id===sel.id)+1; }
+    if(sel && sel.overall!=null){ const peers=all.filter(s=>String(s.kelas)===String(sel.kelas)); selRankTotal=peers.length; selRank=1+peers.filter(s=>s.overall>sel.overall).length; } // ties share a rank
     const activeKehadiran = demoMode?KEHADIRAN:((st.kehadiran&&st.kehadiran.length)?st.kehadiran:[]);
-    // Only absences are recorded → count S/I/A; Hadir & the Kehadiran score derive from hari efektif.
+    // Only absences are recorded (Hadir is never logged).
     const selAtt = sel ? activeKehadiran.filter(r=>r.id===sel.id && inTerm(r.tanggal, term) && attStatus(r.status)!=='hadir') : [];
-    const att = {sakit:0, izin:0, alpa:0};
-    selAtt.forEach(r=>{ const k=attStatus(r.status); if(att[k]!=null) att[k]++; });
-    const absTotal = att.sakit+att.izin+att.alpa;
+    // Kehadiran on the Rapor is one 0–100 score + predikat, no day counts. `khd` (Master, §2f) wins; else a
+    // presence % from the daily log. Nobody logged this term = no data, so print "Belum dinilai", not 100.
     const hariEfektif = term.days||0;
-    const attHadir = Math.max(0, hariEfektif-absTotal);
-    // Kehadiran score: sheet-computed `khd` (weighted formula, §2f) wins; else a simple presence %.
-    const kehDerived = hariEfektif ? Math.round(attHadir/hariEfektif*100) : 0;
-    const kehScore = (sel && sel.khd!=null) ? sel.khd : kehDerived;
-    const hasAttendance = (sel && sel.khd!=null) || hariEfektif>0;
-    // Absence notes: each recorded absence with time + reason.
-    const ATT_LABEL={sakit:'Sakit', izin:'Izin', alpa:'Alpa'}, ATT_COLOR={sakit:'#3f6fa8', izin:'#8a6d1e', alpa:'#b4483a'};
-    const attNotes = selAtt.filter(r=>attStatus(r.status)!=='hadir').map(r=>{ const k=attStatus(r.status); const jam=hhmm(r.jam); return {ymd:ymd(r.tanggal), tgl:fmtTgl(r.tanggal), waktu: jam?(' · '+jam):'', label:ATT_LABEL[k], color:ATT_COLOR[k], reason:String(r.reason||'').trim()||'—'}; }).sort((a,b)=>(a.ymd||'').localeCompare(b.ymd||''));
-    const hasAttNotes = attNotes.length>0;
+    const hasAbsLog = activeKehadiran.some(r=>inTerm(r.tanggal, term));
+    const kehScore = (sel && sel.khd!=null) ? sel.khd : (hariEfektif && hasAbsLog) ? Math.round(Math.max(0, hariEfektif-selAtt.length)/hariEfektif*100) : null;
+    // Sikap Keseharian (`skp`, set by the musyrif) sits next to Kehadiran: neither is a subject, so neither
+    // counts toward the overall predikat or the rank.
+    const scoreRow = v => { const g=grade(v); return v==null ? {score:'—', pname:'Belum dinilai', color:'#9aa1ad'} : {score:v, pname:g.name, color:g.c}; };
+    const keh = scoreRow(kehScore), sikap = scoreRow(sel ? sel.skp : null);
+    const ATT_COLOR={sakit:'#3f6fa8', izin:'#8a6d1e', alpa:'#b4483a'};
 
     const roleLabel = st.role==='admin'?'Admin':st.role==='mudir'?'Mudir':st.role==='musyrif'?'Musyrif':'Publik';
     const activeNilai = demoMode?NILAI:((st.nilai&&st.nilai.length)?st.nilai:[]);
@@ -1547,9 +1526,8 @@ class Component extends DCLogic {
       raporHafalanNote,
       kepalaSekolah: KEPALA_SEKOLAH,
       selNis: sel ? (sel.nis||'—') : '',
-      selRankLabel: (sel&&selRank) ? (selRank+' dari '+selRankTotal+' santri · Kelas '+sel.kelas) : '—',
-      hasAttendance, attHadir, attSakit:att.sakit, attIzin:att.izin, attAlpa:att.alpa, attTotal:hariEfektif, kehScore,
-      attNotes, hasAttNotes,
+      selRankLabel: (sel&&selRank) ? (selRank+' dari '+selRankTotal) : '—',
+      keh, sikap,
       canRapor: st.role==='admin', raporOpen:st.raporOpen,
       raporDiniyah: diniyahRows, raporAkademik: akademikRows,
       raporEkskul: ekskulRows, hasEkskul: ekskulRows.length>0,
