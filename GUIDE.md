@@ -1,4 +1,4 @@
-# GUIDE — Google Sheet Architecture for RTA Al-Qalam Student Tracker
+# GUIDE — Google Sheet Architecture for PTQ Al-Qalam Student Tracker
 
 How to set up the data layer for the tracker (`/tracker/`). No backend, no API key.
 

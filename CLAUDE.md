@@ -1,4 +1,4 @@
-# CLAUDE.md — Program Orang Tua Asuh (RTA Al-Qalam)
+# CLAUDE.md — Program Orang Tua Asuh (PTQ Al-Qalam)
 
 Guidance for Claude Code when implementing this design in a real codebase.
 Read `README.md` first — it is the full spec. This file is the short, opinionated version.
@@ -41,6 +41,8 @@ Islamic Qur'an-memorization boarding school. Hifi design. Recreate faithfully in
 formatted Rp strings (`toLocaleString('id-ID')`), WhatsApp link + message, Google Form payload.
 
 ## Critical data (do not change without client confirmation)
+- Name: **Pesantren Tahfidz Quran Al-Qalam** (PTQ), renamed from Rumah Tahfidz / RTA in Dec 2026. The QRIS and BSI
+  account names **stay "INFAQ RTA …"** — they must match what donors see when they pay. Asset filenames keep `-rta`.
 - WhatsApp admin: `6281973399739` (shown as 0819-7339-9739).
 - QRIS: INFAQ RTA Al-Qalam, NMID `ID1026525038901`.
 - BSI transfer (in "Cara Berdonasi" + the payment FAQ): rekening `7346-7741-12` a.n. INFAQ RTA AL QALAM.

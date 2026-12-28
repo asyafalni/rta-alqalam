@@ -1,8 +1,8 @@
-# Handoff: Program Orang Tua Asuh — RTA Al-Qalam
+# Handoff: Program Orang Tua Asuh — PTQ Al-Qalam
 
 ## Overview
 A single-page donation microsite for the **Program Orang Tua Asuh** (Foster Parent Program) of
-**Rumah Tahfidz Al-Qur'an (RTA) Al-Qalam**, Citra Gran Cibubur (under Yayasan Al Qalam).
+**Pesantren Tahfidz Quran (PTQ) Al-Qalam** (formerly Rumah Tahfidz Al-Qur'an / RTA Al-Qalam), Citra Gran Cibubur (under Yayasan Al Qalam).
 
 The program lets a donor become a "foster parent" who covers part of the education and living
 costs of an underprivileged (*dhuafa*) Qur'an-memorization student. The page explains the program,
@@ -40,7 +40,7 @@ This is a single scrolling page with anchored sections. Top to bottom:
 ### 1. Sticky Top Bar
 - **Layout**: full-width sticky bar, `max-width:1180px` centered content, flex row, `padding:11px 26px`.
 - Background `rgba(8,58,40,.93)` with `backdrop-filter: blur(10px)`; bottom border `1px solid rgba(198,160,82,.32)`.
-- Left: emblem (`assets/emblem-rta.png`, 42×42). Then two-line title: "Rumah Tahfidz Al-Qur'an Al-Qalam" (Marcellus, 16px, `#f4ead2`) over "Darul Huffadz · Yayasan Al Qalam" (11px, uppercase, `letter-spacing:.22em`, `#c6a052`).
+- Left: emblem (`assets/emblem-rta.png`, 42×42). Then two-line title: "Pesantren Tahfidz Quran Al-Qalam" (Marcellus, 16px, `#f4ead2`) over "Darul Huffadz · Yayasan Al Qalam" (11px, uppercase, `letter-spacing:.22em`, `#c6a052`).
 - Right: gold pill CTA "Jadi Orang Tua Asuh" → anchors to `#komitmen`.
 
 ### 2. Hero (`data-screen-label="Hero"`)
@@ -184,7 +184,7 @@ From the logic class — replicate these in your component:
 **Texture**: dotted overlay `radial-gradient(circle at 1px 1px, #e9d9a8 1px, transparent 0)` `background-size:22–26px`, 5–7% opacity.
 
 ## Assets (in `assets/`)
-- `logo-full-rta.png` — full stacked logo with Arabic + "RUMAH TAHFIDZ AL-QUR'AN / AL-QALAM" text (hero card). 1866×1764, transparent.
+- `logo-full-rta.png` — full stacked logo with Arabic + "PESANTREN TAHFIDZ QURAN / AL-QALAM" text (hero card). 600×567, transparent.
 - `emblem-rta.png` — emblem/icon mark (top bar, footer).
 - `logo-rta.png` — alternate logo on transparent bg.
 - `qris-qr.png` — cleaned & cropped QRIS code (donation card).
