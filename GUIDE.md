@@ -273,6 +273,7 @@ keys (the tracker matches by header):
 > **continuous** value: `(juzct + fraction-into-the-current-juz) / 15`. Partial credit only applies when
 > `curpg` is inside the frontier juz (the next roadmap juz after the completed ones). Leave `curpg` blank
 > → whole-juz steps only. Standard 604-page Madinah/Uthmani mushaf (Juz 1 = pages 1–21, then 20 pages/juz).
+> The Rapor is signed by Orang Tua/Wali, Mudir and Kepala Sekolah (`KEPALA_SEKOLAH`, next to `MUDIR` in the code).
 
 Example header row + first data row:
 

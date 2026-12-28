@@ -55,6 +55,12 @@
     .rapor-toolbar,.no-print{display:none!important}
     .rapor-scroll{overflow:visible;padding:0;display:block}
     .rapor-page{width:auto;max-width:none;box-shadow:none;padding:0}
+    /* Drop the app behind the Rapor from the flow (hidden boxes still printed a beige block + a blank page). */
+    html,body,body :has(.rapor-overlay){background:#fff!important;min-height:0!important;height:auto!important;overflow:visible!important}
+    body :has(.rapor-overlay) > :not(.rapor-overlay):not(:has(.rapor-overlay)){display:none!important}
+    .rapor-overlay{position:static!important;animation:none}
+    .rapor-page div:has(+ table){break-after:avoid;page-break-after:avoid}
+    .rapor-page tr{break-inside:avoid;page-break-inside:avoid}
     @page{size:A4;margin:14mm}
   }
   /* responsive staff-screen grids */
@@ -194,8 +200,8 @@
           <p style="font-size:12.5px;line-height:1.6;color:#333;border:1px solid #e6e1d5;border-radius:8px;padding:12px 14px;min-height:52px;margin:0 0 26px">{{ raporNote }}</p>
           <div class="sig" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;text-align:center;font-size:12px">
             <div><div style="color:#6b7280">Orang Tua / Wali</div><div style="height:54px"></div><div style="border-top:1px solid #333;padding-top:5px">(............................)</div></div>
-            <div><div style="color:#6b7280">Musyrif</div><div style="height:54px"></div><div style="border-top:1px solid #333;padding-top:5px;font-weight:700">{{ sel.musyrif }}</div></div>
             <div><div style="color:#6b7280">Mudir</div><div style="height:54px"></div><div style="border-top:1px solid #333;padding-top:5px;font-weight:700">{{ sel.mudir }}</div></div>
+            <div><div style="color:#6b7280">Kepala Sekolah</div><div style="height:54px"></div><div style="border-top:1px solid #333;padding-top:5px;font-weight:700">{{ kepalaSekolah }}</div></div>
           </div>
           <div style="text-align:right;font-size:11.5px;color:#6b7280;margin-top:12px">Bekasi, ....................... 20....</div>
         </div>
@@ -760,6 +766,7 @@ const HALAQAH = {
 };
 // One mudir for the whole school.
 const MUDIR = 'Ustadz Alfath Syam, Lc.';
+const KEPALA_SEKOLAH = 'M. Rois Amri'; // signs the Rapor next to the mudir
 // Academic terms for the report card (newest first). `start`/`end` bound which Nilai rows the
 // Rapor averages (inclusive, YYYY-MM-DD). `days` = jumlah hari efektif in the term → the Kehadiran
 // score = (days − jumlah absensi) / days. Semester Ganjil ≈ Jul–Dec, Genap ≈ Jan–Jun.
@@ -1538,6 +1545,7 @@ class Component extends DCLogic {
       // report card (admin only)
       term:term.label, termId:term.id, terms:TERMS.map(t=>({id:t.id, label:t.label})),
       raporHafalanNote,
+      kepalaSekolah: KEPALA_SEKOLAH,
       selNis: sel ? (sel.nis||'—') : '',
       selRankLabel: (sel&&selRank) ? (selRank+' dari '+selRankTotal+' santri · Kelas '+sel.kelas) : '—',
       hasAttendance, attHadir, attSakit:att.sakit, attIzin:att.izin, attAlpa:att.alpa, attTotal:hariEfektif, kehScore,
