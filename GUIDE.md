@@ -337,9 +337,14 @@ The **three groups are fixed in the app** — `Tahfidz & Diniyah`, `Umum`, `Ekst
   `Ekskul`, and the legacy `Akademik` → `Umum` also accepted). Any other value is ignored.
 - `mapel` is the subject name shown on the Rapor. `alias` (optional) is a longer/alternative name;
   the tracker also accepts it when matching a `Nilai` row that stored the alias instead of the id.
-- The Rapor lists **every** defined subject per group; a subject with no `Nilai` record yet shows
+- The Rapor lists every defined `Diniyah` and `Umum` subject; a subject with no `Nilai` record yet shows
   `—` / *Belum dinilai*. **Akhlak** is special — define it under `Diniyah` (name contains "Akhlak")
   and it takes its score from the `akh` column in `Master` (a character credit, not a test).
+  **Al Qur'an** (name contains "Qur'an") likewise takes the `haf` column (§2e). In both cases a `Nilai`
+  record for the subject, if there is one, wins over the column.
+- An **Ekstrakurikuler** subject that **no santri** has a `Nilai` for in the selected term is left off the
+  Rapor (it wasn't run that term); it reappears once anyone gets a score. If only *some* santri lack a
+  score, theirs still shows *Belum dinilai*.
 - `Ekstrakurikuler` is optional: if you define no ekskul subjects, section **C** is omitted from the Rapor.
 - Mirror to the **PUBLIC** sheet as a tab named exactly `Mapel`:
   `=QUERY(IMPORTRANGE("<PRIVATE_SHEET_ID>","Mapel!A1:D"), "where Col1 is not null", 1)`
@@ -390,12 +395,31 @@ the helper columns keep the group-level and keyword formulas working.)*
 
 | Master col | Bar | Source | Formula (paste in the cell, fill down) |
 |---|---|---|---|
-| **G** `haf` | Hafalan | daily Ziyadah | `=IFERROR(ROUND(20*AVERAGEIFS(Setoran!$F:$F,Setoran!$A:$A,$A2,Setoran!$C:$C,"Ziyadah")),"")` |
+| **G** `haf` | Hafalan | quality + amount | *see the `haf` formula below* |
 | **I** `mur` | Muroja'ah | daily Muroja'ah | `=IFERROR(ROUND(20*AVERAGEIFS(Setoran!$F:$F,Setoran!$A:$A,$A2,Setoran!$C:$C,"Muroja'ah")),"")` |
 | **L** `akd` | Umum | all Umum tests | `=IFERROR(ROUND(AVERAGEIFS(Nilai!$E:$E,Nilai!$A:$A,$A2,Nilai!$G:$G,"Umum")),"")` |
 | **K** `akh` | Akhlak | — | *type manually — it's a credit, not a test* |
 
 (`Nilai!$E:$E` = `nilai`; `Nilai!$G:$G` = the resolved **bidang** helper.)
+
+**G `haf` (Hafalan, also the Rapor's *Al Qur'an* score) — 50 % quality + 50 % amount.** Quality = average
+Ziyadah stars ×20. Amount compares total juz memorized (`juzct` + the page fraction of `curpg`) with the
+target `t`: on target = 80, twice the target or more = 100, below target proportionally less. Column letters
+here are for the raw form-response `Setoran` tab (`Timestamp` in A, `id` B, `jenis` D, `nilai` G):
+
+```
+=LET(
+  t, 2.5,
+  q, IFERROR(20*AVERAGEIFS(Setoran!$G:$G, Setoran!$B:$B, $A2, Setoran!$D:$D, "Ziyadah"), ""),
+  f, IF(N($O2)=0, 0, LET(j, MATCH($O2, Quran!$B$2:$B$31, 1),
+       a, INDEX(Quran!$B$2:$B$31, j), b, INDEX(Quran!$C$2:$C$31, j), ($O2-a+1)/(b-a+1))),
+  x, N($N2)+f,
+  k, IF(x<=t, 80*x/t, MIN(100, 80+20*(x-t)/t)),
+  IF(q="", "", ROUND(0.5*q + 0.5*k))
+)
+```
+> **Raise `t` every semester** — the amount is cumulative and the program is 15 juz in 6 semesters, so `t` is
+> 2.5, 5, 7.5, 10, 12.5, 15. Print a term's Rapor **before** raising it: this column only holds the current value.
 
 **H `tah` (Tahsin) — blend daily + test.** 40 % daily Tahsin setoran + 60 % the Tahsin/Tajwid exam
 (weights are yours; match your own subject name in `Nilai!$H`). `LET` keeps it readable and handles

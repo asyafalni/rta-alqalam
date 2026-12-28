@@ -1448,14 +1448,17 @@ class Component extends DCLogic {
     selSetoranAll.forEach(r=>{ setoranStat[setoranCat(r.jenis)]++; });
     // Rapor tables: subjects are DYNAMIC (defined in the "Mapel" sheet, falling back to the demo MAPEL);
     // the three bidang groups are FIXED. Each subject's score is the average of that santri's Nilai
-    // records for it; Akhlak (a credit, not a test) falls back to the roster aggregate.
+    // records for it; Akhlak and Al Qur'an fall back to their roster aggregates (akh / haf).
     const raporHafalanNote = sel ? (sel.juz+' dari 15 juz ('+sel.juzPct+'%) · sedang menghafal Juz '+sel.curJuz + (sel.hasPage?(' · halaman '+sel.curpg+'/'+MUSHAF_PAGES):'') + (sel.overTarget?' · melampaui target':'')) : '';
     const entryKind = st.entryKind||'setoran';
     const activeFormId = extractFormId(entryKind==='nilai' ? (st.nilaiFormId||'') : (st.setoranFormId||''));
     const formConfigured = !!activeFormId && activeFormId.indexOf('SAMPLE')<0;
     const raporRows = (bidangKey)=>{
       if(!sel) return [];
-      const defs = activeMapel.filter(d=>normBidang(d.bidang)===bidangKey);
+      // An ekskul nobody was graded on this term simply wasn't run → leave it off the Rapor. Checked across
+      // ALL santri, so one santri's missing score still prints "Belum dinilai" instead of vanishing.
+      const defs = activeMapel.filter(d=>normBidang(d.bidang)===bidangKey)
+        .filter(d=>bidangKey!=='Ekstrakurikuler' || activeNilai.some(n=>inTerm(n.tanggal, term) && mapelMatch(n.mapel, d)));
       const nil = activeNilai.filter(n=>n.id===sel.id && inTerm(n.tanggal, term));
       // With defined subjects, group by the Mapel definition (order + names come from the sheet).
       // Fallback (no Mapel tab): group by whatever raw mapel value appears, filtered by bidang.
@@ -1463,7 +1466,8 @@ class Component extends DCLogic {
       return list.map(def=>{
         const arr = nil.filter(n=>defs.length ? mapelMatch(n.mapel, def) : n.mapel===def.mapel).map(n=>n.nilai);
         let v = arr.length ? Math.round(arr.reduce((a,b)=>a+b,0)/arr.length) : null;
-        if(v==null && bidangKey==='Diniyah' && /akhlak/i.test(def.mapel)){ const akh=sel.pillars.find(p=>p.abbr==='AKH'); if(akh && akh.pct) v=akh.pct; }
+        // Not test-based: Akhlak ← `akh`, Al Qur'an ← `haf` (quality + amount memorized, GUIDE §2e).
+        if(v==null && bidangKey==='Diniyah'){ const ab=/akhlak/i.test(def.mapel)?'AKH':/qur.?an/i.test(def.mapel)?'HAF':''; const pl=ab&&sel.pillars.find(p=>p.abbr===ab); if(pl && pl.pct) v=pl.pct; }
         if(v==null) return {label:def.mapel, score:'—', pname:'Belum dinilai', color:'#9aa1ad'};
         const g=grade(v); return {label:def.mapel, score:v, pname:g.name, color:g.c};
       });
