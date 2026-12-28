@@ -70,7 +70,7 @@ New to Google Sheets/Forms? Follow these steps top to bottom. Sections §2–§7
 2. Double-click the bottom tab `Sheet1` → rename it **`Master`**.
 3. In **row 1**, type the headers exactly (lower-case), left to right — the 16 core columns then the
    optional ones (full list & meaning in **§2b**):
-   `id  name  nick  kota  prov  hal  haf  tah  mur  ilm  akh  akd  bhs  juzct  curpg  kelas`
+   `id  name  nick  kota  prov  hal  haf  tah  mur  ilm  akh  akd  arb  juzct  curpg  kelas`
    then optionally `nis`. *(`juzct` = how many juz completed → drives progress; `curpg` = optional
    current page 1–604, just shows where he's working now — §2b.)*
 4. Fill one row per santri from row 2. Give each a **short unique `id`** (`s1`, `s2`, …) — this id is
@@ -228,10 +228,10 @@ keys (the tracker matches by header):
 | G | `haf`  | Hafalan (0–100) | number | Musyrif/Mudir |
 | H | `tah`  | Tahsin — tajwid+kelancaran (0–100) | number | Musyrif/Mudir |
 | I | `mur`  | Muroja'ah (0–100) | number | Musyrif/Mudir |
-| J | `ilm`  | Ilmu & Bahasa Arab — mutun+mufrodat (0–100) | number | Musyrif/Mudir |
+| J | `ilm`  | Ilmu — diniyah subjects such as Aqidah, Fiqih, Sirah, Hadis (0–100) | number | Musyrif/Mudir |
 | K | `akh`  | Akhlak (0–100) | number | Musyrif/Mudir |
 | L | `akd`  | Umum — math/IPA/… (0–100) | number | **Admin** |
-| M | `bhs`  | Bahasa — Indonesia/Inggris (0–100) | number | **Admin** |
+| M | `arb` | Bahasa Arab (0–100) — its own bar, so keep Bahasa Arab out of `ilm`. *(Bahasa Indonesia/Inggris/Sunda count toward `akd`.)* | number | Musyrif/Mudir |
 | N | `juzct` | **how many juz are completed** — a **count**, e.g. `1` (finished his first juz), `18` (over-achiever). This drives the ring fill / %. The roadmap order tells the app *which* juz those are (see below). | number | Musyrif/Mudir |
 | O | `curpg` | **optional** — current page (1–604). When it sits inside the juz being memorized, the app adds **partial (front-to-back) credit** to the progress ring and shows the current juz/surah. Leave blank → whole-juz progress only (ring shows the next roadmap juz from `juzct`). | number | Musyrif/Mudir |
 | P | `kelas` | class level, e.g. `VII` / `VIII` | text | staff |
@@ -277,7 +277,7 @@ keys (the tracker matches by header):
 Example header row + first data row:
 
 ```
-id  name                     nick    kota   prov        hal         haf tah mur ilm akh akd bhs juzct curpg kelas | nis      khd | wali
+id  name                     nick    kota   prov        hal         haf tah mur ilm akh akd arb juzct curpg kelas | nis      khd | wali
 s1  Ahmad Fauzan Ramadhani   Fauzan  Depok  Jawa Barat  As-Shiddiq  88  91  85  85  90  84  86  8     170   VIII  | 2426001  98  | Bpk. Ramadhani
 ```
 (A–P core · Q `nis` · R `khd` optional public · S+ private, e.g. `wali`)
@@ -349,8 +349,7 @@ The **three groups are fixed in the app** — `Tahfidz & Diniyah`, `Umum`, `Ekst
 
 ### 2e. Deriving `Profil Kemampuan` (Master G–M) from the two input streams
 
-The 7 bars/radar the app shows (**Hafalan, Tahsin, Muroja'ah, Ilmu & B. Arab, Akhlak, Umum,
-Bahasa**) read the `Master` columns **G–M** *directly*. They do **not** auto-update from the forms —
+The 7 bars/radar the app shows (**Hafalan, Tahsin, Muroja'ah, Ilmu, Bahasa Arab, Akhlak, Umum**) read the `Master` columns **G–M** *directly*. They do **not** auto-update from the forms —
 you either **type** them, or **compute** them from `Setoran` (daily) + `Nilai` (tests) with the
 formulas below. This is deliberate: the musyrif *decides* the semester score, informed by the data —
 not a blind average that swings on one entry.
@@ -410,20 +409,20 @@ either side being empty:
 )
 ```
 
-**J `ilm` and M `bhs` — average tests whose subject matches keywords.** Use this reusable
+**J `ilm` and M `arb` — average tests whose subject matches keywords.** Use this reusable
 "average-where-subject-matches" pattern against the **`H` helper** (regex, so one formula covers several
 subjects):
 
 ```
-J (ilm  → Mutun / Bahasa Arab / Ilmu):
+J (ilm  → Aqidah / Fiqih / Sirah / Hadis):
 =IFERROR(ROUND(
-  SUMPRODUCT((Nilai!$A$2:$A=$A2)*REGEXMATCH(Nilai!$H$2:$H,"Mutun|Arab|Ilmu")*Nilai!$E$2:$E)
-  /SUMPRODUCT((Nilai!$A$2:$A=$A2)*REGEXMATCH(Nilai!$H$2:$H,"Mutun|Arab|Ilmu"))),"")
+  SUMPRODUCT((Nilai!$A$2:$A=$A2)*REGEXMATCH(Nilai!$H$2:$H,"Aqidah|Fiqih|Sirah|Hadis")*Nilai!$E$2:$E)
+  /SUMPRODUCT((Nilai!$A$2:$A=$A2)*REGEXMATCH(Nilai!$H$2:$H,"Aqidah|Fiqih|Sirah|Hadis"))),"")
 
-M (bhs  → any subject containing "Bahasa"):
+M (arb  → Bahasa Arab):
 =IFERROR(ROUND(
-  SUMPRODUCT((Nilai!$A$2:$A=$A2)*REGEXMATCH(Nilai!$H$2:$H,"Bahasa")*Nilai!$E$2:$E)
-  /SUMPRODUCT((Nilai!$A$2:$A=$A2)*REGEXMATCH(Nilai!$H$2:$H,"Bahasa"))),"")
+  SUMPRODUCT((Nilai!$A$2:$A=$A2)*REGEXMATCH(Nilai!$H$2:$H,"Arab")*Nilai!$E$2:$E)
+  /SUMPRODUCT((Nilai!$A$2:$A=$A2)*REGEXMATCH(Nilai!$H$2:$H,"Arab"))),"")
 ```
 
 > Tune the regex to your `Mapel` names (§2d). `REGEXMATCH` needs same-length ranges — use bounded

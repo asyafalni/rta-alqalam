@@ -736,21 +736,21 @@ const NAVY='#16264d', NAVY2='#0f1c3a', GREEN='#2f8f3a', GOLD='#cfa02c', CREAM='#
 // Leave '' to always run on demo data.
 const CONFIG_ID = '1SnffTFvWwICjyskkoW2L66puVSpcuwNF2RplRqUQt44';
 
-// Score keys: haf/tah/mur/ilm/akh = diniyah (musyrif/mudir) · akd/bhs = akademik (admin)
+// Score keys: haf/tah/mur/ilm/arb/akh = diniyah (musyrif/mudir) · akd = umum, termasuk bahasa (admin)
 // juzct = how many juz are completed (a count) → ring fill / % derive from it; the roadmap
 // order (PROGRAM_FULL) says which juz those are. curpg = current page (1-604) → current juz/surah/ayah.
 const RAW = [
-  {id:'s1', name:'Ahmad Fauzan Ramadhani', nick:'Fauzan', kelas:'VIII', kota:'Depok', prov:'Jawa Barat', hal:'As-Shiddiq', haf:88,tah:91,mur:85,ilm:85,akh:90,akd:84,bhs:86, juzct:8, curpg:70, nis:'2426001'},
-  {id:'s2', name:'Muhammad Rifki Hakim', nick:'Rifki', kelas:'VII', kota:'Bogor', prov:'Jawa Barat', hal:'As-Shiddiq', haf:82,tah:83,mur:78,ilm:80,akh:86,akd:88,bhs:84, juzct:6, curpg:31, nis:'2426002'},
-  {id:'s3', name:'Zaid Abdullah Faris', nick:'Zaid', kelas:'VII', kota:'Bekasi', prov:'Jawa Barat', hal:'As-Shiddiq', haf:94,tah:94,mur:90,ilm:92,akh:93,akd:88,bhs:90, juzct:10, curpg:111, nis:'2426003'},
-  {id:'s4', name:'Yusuf Ar-Ramadhan', nick:'Yusuf', kelas:'VIII', kota:'Subang', prov:'Jawa Barat', hal:'As-Shiddiq', haf:70,tah:73,mur:68,ilm:70,akh:78,akd:76,bhs:72, juzct:4, curpg:511, nis:'2426004'},
-  {id:'s5', name:'Hafizh Anwar Syafiq', nick:'Hafizh', kelas:'VII', kota:'Bandung', prov:'Jawa Barat', hal:'As-Shiddiq', haf:86,tah:87,mur:82,ilm:84,akh:88,akd:80,bhs:83, juzct:7, curpg:51, nis:'2426005'},
-  {id:'s6', name:'Ibrahim Malik Ibrahim', nick:'Ibrahim', kelas:'VIII', kota:'Cirebon', prov:'Jawa Barat', hal:'Al-Khattab', haf:78,tah:78,mur:74,ilm:77,akh:82,akd:82,bhs:79, juzct:5, curpg:10, nis:'2426006'},
-  {id:'s7', name:'Umar Hidayatullah', nick:'Umar', kelas:'VII', kota:'Sukabumi', prov:'Jawa Barat', hal:'Al-Khattab', haf:64,tah:68,mur:62,ilm:66,akh:74,akd:72,bhs:68, juzct:3, curpg:531, nis:'2426007'},
-  {id:'s8', name:'Bilal Saputra Nugroho', nick:'Bilal', kelas:'VII', kota:'Depok', prov:'Jawa Barat', hal:'Al-Khattab', haf:80,tah:83,mur:79,ilm:80,akh:85,akd:78,bhs:81, juzct:6, curpg:31, nis:'2426008'},
-  {id:'s9', name:'Fathan Nasution', nick:'Fathan', kelas:'VIII', kota:'Asahan', prov:'Sumatera Utara', hal:'Al-Khattab', haf:90,tah:89,mur:86,ilm:88,akh:90,akd:85,bhs:87, juzct:9, curpg:91, nis:'2426009'},
-  {id:'s10',name:'Rasyid Pratama Wijaya', nick:'Rasyid', kelas:'VII', kota:'Sungailiat', prov:'Kep. Bangka Belitung', hal:'Al-Khattab', haf:74,tah:77,mur:72,ilm:75,akh:80,akd:80,bhs:76, juzct:5, curpg:10, nis:'2426010'},
-  {id:'s11',name:'Abdullah Hafizhan', nick:'Abdullah', kelas:'VIII', kota:'Garut', prov:'Jawa Barat', hal:'As-Shiddiq', haf:97,tah:95,mur:94,ilm:95,akh:96,akd:91,bhs:93, juzct:18, curpg:268, nis:'2426011'},
+  {id:'s1', name:'Ahmad Fauzan Ramadhani', nick:'Fauzan', kelas:'VIII', kota:'Depok', prov:'Jawa Barat', hal:'As-Shiddiq', haf:88,tah:91,mur:85,ilm:85,akh:90,akd:84,arb:86, juzct:8, curpg:70, nis:'2426001'},
+  {id:'s2', name:'Muhammad Rifki Hakim', nick:'Rifki', kelas:'VII', kota:'Bogor', prov:'Jawa Barat', hal:'As-Shiddiq', haf:82,tah:83,mur:78,ilm:80,akh:86,akd:88,arb:84, juzct:6, curpg:31, nis:'2426002'},
+  {id:'s3', name:'Zaid Abdullah Faris', nick:'Zaid', kelas:'VII', kota:'Bekasi', prov:'Jawa Barat', hal:'As-Shiddiq', haf:94,tah:94,mur:90,ilm:92,akh:93,akd:88,arb:90, juzct:10, curpg:111, nis:'2426003'},
+  {id:'s4', name:'Yusuf Ar-Ramadhan', nick:'Yusuf', kelas:'VIII', kota:'Subang', prov:'Jawa Barat', hal:'As-Shiddiq', haf:70,tah:73,mur:68,ilm:70,akh:78,akd:76,arb:72, juzct:4, curpg:511, nis:'2426004'},
+  {id:'s5', name:'Hafizh Anwar Syafiq', nick:'Hafizh', kelas:'VII', kota:'Bandung', prov:'Jawa Barat', hal:'As-Shiddiq', haf:86,tah:87,mur:82,ilm:84,akh:88,akd:80,arb:83, juzct:7, curpg:51, nis:'2426005'},
+  {id:'s6', name:'Ibrahim Malik Ibrahim', nick:'Ibrahim', kelas:'VIII', kota:'Cirebon', prov:'Jawa Barat', hal:'Al-Khattab', haf:78,tah:78,mur:74,ilm:77,akh:82,akd:82,arb:79, juzct:5, curpg:10, nis:'2426006'},
+  {id:'s7', name:'Umar Hidayatullah', nick:'Umar', kelas:'VII', kota:'Sukabumi', prov:'Jawa Barat', hal:'Al-Khattab', haf:64,tah:68,mur:62,ilm:66,akh:74,akd:72,arb:68, juzct:3, curpg:531, nis:'2426007'},
+  {id:'s8', name:'Bilal Saputra Nugroho', nick:'Bilal', kelas:'VII', kota:'Depok', prov:'Jawa Barat', hal:'Al-Khattab', haf:80,tah:83,mur:79,ilm:80,akh:85,akd:78,arb:81, juzct:6, curpg:31, nis:'2426008'},
+  {id:'s9', name:'Fathan Nasution', nick:'Fathan', kelas:'VIII', kota:'Asahan', prov:'Sumatera Utara', hal:'Al-Khattab', haf:90,tah:89,mur:86,ilm:88,akh:90,akd:85,arb:87, juzct:9, curpg:91, nis:'2426009'},
+  {id:'s10',name:'Rasyid Pratama Wijaya', nick:'Rasyid', kelas:'VII', kota:'Sungailiat', prov:'Kep. Bangka Belitung', hal:'Al-Khattab', haf:74,tah:77,mur:72,ilm:75,akh:80,akd:80,arb:76, juzct:5, curpg:10, nis:'2426010'},
+  {id:'s11',name:'Abdullah Hafizhan', nick:'Abdullah', kelas:'VIII', kota:'Garut', prov:'Jawa Barat', hal:'As-Shiddiq', haf:97,tah:95,mur:94,ilm:95,akh:96,akd:91,arb:93, juzct:18, curpg:268, nis:'2426011'},
 ];
 // Halaqah = a named memorization circle with a single musyrif. The NAME lives in Master's HAL
 // column (e.g. "As-Shiddiq"); the "Halaqah" sheet tab maps that name → musyrif. Demo fallback:
@@ -904,10 +904,10 @@ const PILLARS = [
   {key:'haf', abbr:'HAF', label:'Hafalan', grp:'diniyah'},
   {key:'tah', abbr:'TAH', label:'Tahsin', grp:'diniyah'},
   {key:'mur', abbr:'MUR', label:'Muroja’ah', grp:'diniyah'},
-  {key:'ilm', abbr:'ILM', label:'Ilmu & B. Arab', grp:'diniyah'},
+  {key:'ilm', abbr:'ILM', label:'Ilmu', grp:'diniyah'},
+  {key:'arb', abbr:'ARB', label:'Bahasa Arab', grp:'diniyah'},
   {key:'akh', abbr:'AKH', label:'Akhlak', grp:'diniyah'},
   {key:'akd', abbr:'UMU', label:'Umum', grp:'umum'},
-  {key:'bhs', abbr:'BHS', label:'Bahasa', grp:'umum'},
 ];
 // ---- Rapor bidang: the three groups are FIXED; the subjects (mapel) inside each are
 //      DYNAMIC — the admin defines them in the "Mapel" sheet tab (bidang, mapel).
@@ -1190,7 +1190,7 @@ class Component extends DCLogic {
       kota:o.kota||'', prov:o.prov||o.provinsi||'', kelas:o.kelas!=null?String(o.kelas):'', hal:(o.hal!=null?String(o.hal):'').trim(), curpg:num(o.curpg),
       juzct:( (o.juzct!=null&&String(o.juzct).trim()!=='')?num(o.juzct) : (o.juzdone!=null&&String(o.juzdone).trim()!=='')?String(o.juzdone).split(/[^0-9]+/).filter(x=>x!=='').length : num(o.juz) ),
       curjuzpct:((o.curjuzpct!=null&&String(o.curjuzpct).trim()!=='')?num(o.curjuzpct):null),  // ayah-precise % into the current juz (from sheet, optional)
-      haf:sc(o.haf), tah:sc(o.tah), mur:sc(o.mur), ilm:sc(o.ilm), akh:sc(o.akh), akd:sc(o.akd), bhs:sc(o.bhs),
+      haf:sc(o.haf), tah:sc(o.tah), mur:sc(o.mur), ilm:sc(o.ilm), akh:sc(o.akh), akd:sc(o.akd), arb:sc(o.arb),
       nis:o.nis!=null?String(o.nis):'',
       khd:(o.khd!=null&&String(o.khd).trim()!=='')?num(o.khd):null };
   }
