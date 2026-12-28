@@ -11,6 +11,9 @@ Islamic Qur'an-memorization boarding school. Hifi design. Recreate faithfully in
 > below are for it), and (2) a separate **Student Tracker** in `tracker/` — see "The Student Tracker"
 > section near the end. Both are static, DC-framework, backend-free, and depend on `support.js`.
 
+> `daftar.html` is a small plain-HTML page (no `support.js`) for new-santri registration: flier, sign-up link and
+> contacts, linked from the top bar as "Daftar Santri". Its copy comes from the 2027–2028 flier — update both together.
+
 ## Golden rules
 1. **`index.html` is the production file** (renamed from `Program Orang Tua Asuh.dc.html`).
    `support.js` is the DC framework runtime that `index.html` depends on — it **must** be shipped alongside it.
