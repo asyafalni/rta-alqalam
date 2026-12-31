@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progres Santri · PTQ Al-Qalam</title>
 <script src="../support.js"></script>
 <!-- Clerk (client-side auth). Publishable key is public by design. -->
 <script async crossorigin="anonymous"
@@ -54,14 +55,16 @@
     .rapor-overlay{position:absolute;background:#fff;display:block}
     .rapor-toolbar,.no-print{display:none!important}
     .rapor-scroll{overflow:visible;padding:0;display:block}
-    .rapor-page{width:auto;max-width:none;box-shadow:none;padding:0}
+    .rapor-page{width:auto;max-width:none;box-shadow:none;padding:14mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
     /* Drop the app behind the Rapor from the flow (hidden boxes still printed a beige block + a blank page). */
     html,body,body :has(.rapor-overlay){background:#fff!important;min-height:0!important;height:auto!important;overflow:visible!important}
     body :has(.rapor-overlay) > :not(.rapor-overlay):not(:has(.rapor-overlay)){display:none!important}
     .rapor-overlay{position:static!important;animation:none}
     .rapor-page div:has(+ table){break-after:avoid;page-break-after:avoid}
     .rapor-page tr{break-inside:avoid;page-break-inside:avoid}
-    @page{size:A4;margin:14mm}
+    /* No page margin = no room for the browser's own header/footer (URL, date). The 14mm lives in .rapor-page,
+       repeated on every sheet by box-decoration-break. */
+    @page{size:A4;margin:0}
   }
   /* responsive staff-screen grids */
   .stat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
@@ -1535,7 +1538,11 @@ class Component extends DCLogic {
       openRapor:()=>this.setState({raporOpen:true}),
       closeRapor:()=>this.setState({raporOpen:false}),
       setTerm:(ev)=>this.setState({termId:ev.target.value}),
-      printRapor:()=>{ try{ window.print(); }catch(e){} },
+      // The browser names the saved PDF after document.title.
+      printRapor:()=>{ const old=document.title;
+        if(sel) document.title=('Rapor '+sel.name+' - '+term.label.replace(' · Tahun Ajaran','')).replace(/[\\/:*?"<>|]/g,'-');
+        window.addEventListener('afterprint',()=>{ document.title=old; },{once:true});
+        try{ window.print(); }catch(e){} },
       search:st.search, onSearch:(ev)=>this.setState({search:ev.target.value}),
       sortName:()=>this.sortBy('nick'), sortProg:()=>this.sortBy('juz'), sortAsal:()=>this.sortBy('kota'), sortNilai:()=>this.sortBy('overall'),
       arrowName: st.sortKey==='nick'?(st.sortDir==='asc'?' ↑':' ↓'):'',
