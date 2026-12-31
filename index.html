@@ -88,6 +88,10 @@ input::placeholder,textarea::placeholder{color:#a99f86;}
 .gk-arrow{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(230,207,142,.4);background:rgba(6,42,29,.55);color:#e6cf8e;cursor:pointer;display:grid;place-items:center;z-index:9;padding:0;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:background .2s,border-color .2s;}
 .gk-arrow:hover{background:rgba(6,42,29,.82);border-color:#c6a052;}
 .gk-on{animation:gkzoom 11s ease-in-out infinite alternate;}
+.gk-play{position:absolute;inset:0;display:grid;place-items:center;}
+.gk-play span{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:rgba(6,42,29,.78);border:2px solid #e6cf8e;color:#e6cf8e;transition:background .2s,transform .2s;}
+.gk-play:hover span{background:#0a4631;transform:scale(1.06);}
+.gk-play:focus-visible{outline:3px solid #e6cf8e;outline-offset:-5px;}
 @keyframes gkzoom{from{transform:scale(1)}to{transform:scale(1.08)}}
 #galeri button:focus-visible{outline:2px solid #e6cf8e;outline-offset:3px;}
 @media(max-width:640px){ .gk-arrow{width:38px;height:38px;} }
@@ -363,7 +367,7 @@ input::placeholder,textarea::placeholder{color:#a99f86;}
     </div>
     <div class="gk-stage" style="position:relative;height:clamp(230px,44vw,430px);">
       <sc-for list="{{ galeri }}" as="g" hint-placeholder-count="3">
-        <div style="{{ g.style }}"><img src="{{ g.src }}" alt="Kegiatan santri PTQ Al-Qalam" loading="lazy" class="{{ g.imgClass }}" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+        <div style="{{ g.style }}"><img src="{{ g.src }}" alt="Kegiatan santri PTQ Al-Qalam" loading="lazy" class="{{ g.imgClass }}" style="width:100%;height:100%;object-fit:cover;display:block;"><sc-if value="{{ g.video }}"><a href="{{ g.video }}" target="_blank" rel="noopener" class="gk-play" aria-label="Putar video di YouTube"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a></sc-if></div>
       </sc-for>
       <sc-if value="{{ galeriMulti }}" hint-placeholder-val="{{ true }}">
         <button onClick="{{ galeriPrev }}" aria-label="Foto sebelumnya" class="gk-arrow" style="left:clamp(4px,3vw,22px);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -1038,6 +1042,8 @@ class Component extends DCLogic {
     const gIdx = gl.length ? (s.galeriIdx % gl.length) : 0;
     const galeri = gl.map((name, i) => ({
       src: 'assets/img/' + name,
+      // a thumbnail named "…-yt-<YouTube id>.webp" is a video; only the active plate is clickable
+      video: i === gIdx && /-yt-[\w-]{11}\.\w+$/.test(name) ? 'https://youtu.be/' + name.replace(/\.\w+$/, '').slice(-11) : '',
       style: this.galeriSlideStyle(i - gIdx, s.gNarrow),
       imgClass: i === gIdx ? 'gk-on' : '',
     }));

@@ -9,7 +9,9 @@
  *  1. If `sharp` is installed, converts any .jpg/.jpeg/.png in assets/img/ to a
  *     compressed .webp (quality 82, max width 1600) and removes the original.
  *     (No sharp? It just skips conversion and tells you which files to convert.)
- *  2. Regenerates assets/img/manifest.json = the sorted list of .webp files.
+ *  2. Updates assets/img/manifest.json: keeps the existing order, appends new
+ *     images, drops deleted ones. Reorder the file by hand to change the order.
+ *     A thumbnail named "…-yt-<YouTube id>.webp" becomes a video slide.
  *     The carousel fetches this at runtime, so adding a .webp + re-running this
  *     script is all it takes for a new photo to appear.
  */
@@ -49,7 +51,11 @@ async function main() {
     console.log('    Install once with `npm i sharp` and re-run, or convert to .webp by any tool.\n');
   }
 
-  const webps = fs.readdirSync(IMGDIR).filter(f => /\.webp$/i.test(f)).sort();
+  // Keep the current order (it is curated by hand) and append whatever is new.
+  const now = fs.readdirSync(IMGDIR).filter(f => /\.(webp|jpe?g|png)$/i.test(f)).sort();
+  let prev = [];
+  try { prev = JSON.parse(fs.readFileSync(MANIFEST, 'utf8')); } catch (_) {}
+  const webps = [...prev.filter(f => now.includes(f)), ...now.filter(f => !prev.includes(f))];
   fs.writeFileSync(MANIFEST, JSON.stringify(webps, null, 2) + '\n');
   console.log(`manifest.json → ${webps.length} image(s):`);
   webps.forEach(w => console.log('    ' + w));
