@@ -311,6 +311,11 @@ Headers in row 1:
   scores. Until the tab exists, the tracker uses built-in demo records.
 - **Peringkat is staff-only:** it shows on a santri's profile for logged-in admin/mudir/musyrif, not on the Rapor.
   The public gallery is ordered by name so it doesn't reveal the ranking.
+- **Public profile vs NISN:** without logging in, a profile shows only the biodata (kelas, halaqah, musyrif, mudir),
+  the overall predikat, the Peta Hafalan and the setoran log. Scores and Profil Kemampuan open after typing that
+  santri's NISN (`nis`); a blank `nis` can't be opened. Staff see everything. The unlock lasts until the page reloads.
+  ⚠️ This hides data **on screen only**: the public sheet still holds the scores *and* the NISN, so anyone with the
+  sheet link can read both. Real privacy needs a server-side check (e.g. an Apps Script web app on the private sheet).
 - **Term scope:** the Rapor only averages `Nilai` rows whose `tanggal` falls inside the selected
   academic term. Admin picks the term from a **dropdown** on the Rapor toolbar (so past-term report
   cards print without any code change). The list of terms is the `TERMS` array near the top of

@@ -304,7 +304,7 @@
         </sc-for>
       </div>
       <sc-if value="{{ galleryHasItems }}" hint-placeholder-val="{{ true }}">
-        <p style="text-align:center;color:#9aa1ad;font-size:12px;margin-top:26px">{{ galleryCount }} santri · klik kartu untuk profil lengkap</p>
+        <p style="text-align:center;color:#9aa1ad;font-size:12px;margin-top:26px">{{ galleryCount }} santri · klik kartu untuk melihat profil</p>
       </sc-if>
     </div>
   </sc-if>
@@ -340,6 +340,7 @@
         </div>
         <!-- right column -->
         <div style="display:flex;flex-direction:column;gap:20px">
+          <sc-if value="{{ fullProfile }}" hint-placeholder-val="{{ false }}">
           <div style="background:#fff;border:1px solid #e6e1d5;border-radius:16px;padding:20px 22px">
             <div style="font-weight:800;font-size:14px;margin-bottom:16px">Profil Kemampuan</div>
             <div class="radar-grid">
@@ -354,6 +355,7 @@
               </div>
             </div>
           </div>
+          </sc-if>
           <div style="background:#fff;border:1px solid #e6e1d5;border-radius:16px;padding:20px 22px">
             <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:14px"><span style="font-weight:800;font-size:14px;margin-right:auto">Peta Hafalan — 30 Juz</span><span style="font-size:12px;color:#6b7280">{{ sel.juz }}/15 juz target · {{ sel.juzPct }}%</span><sc-if value="{{ sel.overTarget }}" hint-placeholder-val="{{ true }}"><span style="font-size:10px;font-weight:800;color:#8a6d1e;background:#fbf5e4;border:1px solid #ecdcae;padding:1px 7px;border-radius:999px">Melampaui target</span></sc-if></div>
             <sc-if value="{{ sel.hasPage }}" hint-placeholder-val="{{ true }}">
@@ -376,6 +378,18 @@
               <span style="display:flex;align-items:center;gap:6px"><span style="width:11px;height:11px;border-radius:3px;border:1px solid #e6e1d5"></span>Belum</span>
             </div>
           </div>
+          <sc-if value="{{ lockedProfile }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fbf7ea;border:1px solid #ecdcae;border-radius:16px;padding:20px 22px">
+            <div style="font-weight:800;font-size:14px;color:#0a4631">Nilai & Profil Kemampuan</div>
+            <label for="nisnInput" style="display:block;font-size:12.5px;color:#6b7280;margin:5px 0 12px">Untuk orang tua/wali: masukkan NISN {{ sel.nick }} untuk melihat profil lengkap.</label>
+            <form onSubmit="{{ unlockProfile }}" style="display:flex;flex-wrap:wrap;gap:8px">
+              <input id="nisnInput" value="{{ nisnInput }}" onInput="{{ setNisn }}" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="NISN (10 angka)" style="flex:1;min-width:170px;padding:11px 13px;border-radius:10px;border:1px solid #e6e1d5;background:#fff;color:#16264d;font-size:16px" />
+              <button type="submit" style="padding:11px 20px;border-radius:10px;border:none;background:#0a4631;color:#fff;font-weight:700;font-size:13px;cursor:pointer">Buka Profil</button>
+            </form>
+            <sc-if value="{{ nisnErr }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-size:12.5px;font-weight:600;color:#b4483a;margin-top:10px">{{ nisnErr }}</div></sc-if>
+          </div>
+          </sc-if>
+          <sc-if value="{{ fullProfile }}" hint-placeholder-val="{{ false }}">
           <div style="background:#fff;border:1px solid #e6e1d5;border-radius:16px;padding:20px 22px">
             <div style="font-weight:800;font-size:14px;margin-bottom:6px">Riwayat Nilai & Ujian</div>
             <sc-if value="{{ hasNilai }}" hint-placeholder-val="{{ true }}">
@@ -393,6 +407,7 @@
               <p style="font-size:12.5px;color:#9aa1ad;margin:6px 0 0">Belum ada nilai atau ujian yang tercatat.</p>
             </sc-if>
           </div>
+          </sc-if>
           <div style="background:#fff;border:1px solid #e6e1d5;border-radius:16px;padding:20px 22px">
             <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px"><span style="font-weight:800;font-size:14px">Riwayat Setoran Harian</span><span style="font-size:11px;color:#9aa1ad">{{ setoranTotal }} tercatat · 10 terbaru</span></div>
             <sc-if value="{{ hasSetoran }}" hint-placeholder-val="{{ true }}">
@@ -970,7 +985,7 @@ class Component extends DCLogic {
     setoranFormId:'', nilaiFormId:'', entryKind:'setoran',
     sheetId:'', sheetTab:'Roster', students:null, loadState:'demo', cfgFound:false,
     forceDemo:(typeof window!=='undefined' && window.localStorage && localStorage.getItem('rtaDemo')==='1'),
-    clerkReady:false, userName:'', entryOpen:false, configOpen:false,
+    nisnInput:'', nisnErr:'', unlocked:{}, clerkReady:false, userName:'', entryOpen:false, configOpen:false,
     nilai:null, setoran:null, kehadiran:null, mapelDef:null, halaqahDef:null, raporOpen:false, termId:'2026g', groupFilter:'all', filterOpen:false,
     // Admin attendance quick-log
     kehOpen:false, kehDate:'', kehSantri:'', kehStatus:'Izin', kehJam:'', kehReason:'', kehPending:[], kehLink:'', kehMsg:'',
@@ -1297,7 +1312,7 @@ class Component extends DCLogic {
       avStyle:{background:v.avBg, color:v.avColor, border:'2px solid '+v.ring},
       divStyle:{borderColor:v.divider},
       barTrack:{background:theme==='minimal'?'#eef0f4':'rgba(255,255,255,.14)'},
-      onOpen:()=>this.setState({selectedId:r.id, view:'detail'}),
+      onOpen:()=>this.setState({selectedId:r.id, view:'detail', nisnInput:'', nisnErr:''}),
       onEntry:()=>this.setState({entryOpen:true, sSantri:r.id, nSantri:r.id}),
       onAbsen:()=>this.setState({kehOpen:true, kehSantri:r.id, kehDate:this.state.kehDate||todayStr(), kehMsg:''}),
     };
@@ -1507,6 +1522,17 @@ class Component extends DCLogic {
       kehStatusChips, kehSantriOpts, kehList, kehCount:kehList.length, hasKehList:kehList.length>0, kehConfigured, kehNotConfigured:!kehConfigured,
       isStaff: st.role==='admin'||st.role==='mudir'||st.role==='musyrif',
       isPublic: st.role==='public',
+      // Public profile = biodata, overall predikat, hafalan map and setoran log; scores need that santri's NISN.
+      // This only hides them on screen: the same data is still readable in the public sheet.
+      fullProfile: !!sel && (st.role!=='public' || !!st.unlocked[sel.id]),
+      lockedProfile: !!sel && st.role==='public' && !st.unlocked[sel.id],
+      nisnInput: st.nisnInput, nisnErr: st.nisnErr,
+      setNisn:(e)=>{ const v=e.target.value.replace(/\D/g,'').slice(0,10); e.target.value=v; this.setState({nisnInput:v, nisnErr:''}); }, // digits only
+      unlockProfile:(e)=>{ if(e&&e.preventDefault) e.preventDefault();
+        const typed=String(this.state.nisnInput||'').replace(/\D/g,''), nisn=sel?String(sel.nis||'').replace(/\D/g,''):'';
+        if(!typed) return this.setState({nisnErr:'Masukkan NISN terlebih dahulu.'});
+        if(!nisn || typed!==nisn) return this.setState({nisnErr:'NISN tidak cocok. Periksa kembali atau hubungi admin.'});
+        this.setState({unlocked:{...this.state.unlocked,[sel.id]:true}, nisnInput:'', nisnErr:''}); },
       gallery, galleryCount:gallery.length, roster, rosterCount:roster.length,
       galleryHasItems:!galleryEmpty, galleryEmpty, rosterHasItems:!rosterEmpty, rosterEmpty,
       isLoading, listMsg, listSub,
@@ -1584,7 +1610,7 @@ class Component extends DCLogic {
       goLogin:()=>{ const C=window.Clerk; if(C){ this._afterSignIn=true; const here=window.location.href, o={afterSignInUrl:here, afterSignUpUrl:here, signInForceRedirectUrl:here, signUpForceRedirectUrl:here}; if(C.loaded){ C.openSignIn(o); } else { C.load().then(()=>C.openSignIn(o)).catch(()=>this.setState({loginOpen:true})); } } else { this.setState({loginOpen:true}); } },
       closeLogin:()=>this.setState({loginOpen:false}),
       stopLogin:(ev)=>{ ev && ev.stopPropagation && ev.stopPropagation(); },
-      logout:()=>{ try{ if(window.Clerk && window.Clerk.user) window.Clerk.signOut(); }catch(e){} this.setState({view:'gallery', role:'public', loginOpen:false, selectedId:null, userName:''}); },
+      logout:()=>{ try{ if(window.Clerk && window.Clerk.user) window.Clerk.signOut(); }catch(e){} this.setState({view:'gallery', role:'public', loginOpen:false, selectedId:null, userName:'', unlocked:{}}); },
       back:()=>this.setState({view: st.role==='public'?'gallery':'dashboard'}),
       loginAdmin:()=>this.setState({role:'admin', view:'dashboard', loginOpen:false}),
       loginMudir:()=>this.setState({role:'mudir', view:'dashboard', loginOpen:false}),
